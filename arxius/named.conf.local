@@ -1,0 +1,32 @@
+// --- ZONES PRIMÀRIES PRÒPIES (policiamallorca.org) ---
+zone "policiamallorca.org" {
+    type master;
+    file "/etc/bind/db.policiamallorca.org";
+    allow-transfer { 192.168.144.196; };
+    also-notify { 192.168.144.196; };
+};
+
+zone "estaciones.policiamallorca.org" {
+    type master;
+    file "/etc/bind/db.estaciones.policiamallorca.org";
+    allow-transfer { 192.168.144.196; };
+    also-notify { 192.168.144.196; };
+};
+
+zone "144.168.192.in-addr.arpa" {
+    type master;
+    file "/etc/bind/db.192.168.144";
+};
+
+// --- ZONES SECUNDÀRIES DEL COMPANY (192.168.144.196) ---
+zone "policiamallorca.com" {
+    type secondary;
+    file "db.policiamallorca.com";
+    masters { 192.168.144.196; };
+};
+
+zone "estacions.policiamallorca.com" {
+    type secondary;
+    file "db.estacions.policiamallorca.com";
+    masters { 192.168.144.196; };
+};
